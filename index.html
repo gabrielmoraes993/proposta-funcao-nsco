@@ -182,6 +182,24 @@
   .house .logo{height:clamp(44px,calc(var(--u)*5.8),108px);display:flex;align-items:center;}
   .house .logo img{max-height:100%;width:auto;}
 
+  /* the houses come together and become naSala */
+  .merge{position:relative;margin-top:6vh;}
+  .merge .houses{margin-top:0;}
+  .merge .final{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;
+                display:flex;flex-direction:column;align-items:center;gap:1.6vh;pointer-events:none;}
+  .merge .final img{height:clamp(70px,calc(var(--u)*9.5),180px);width:auto;max-width:none;}
+  .merge .final .txt{text-align:center;color:var(--lime);font-family:'Oswald',Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;font-size:clamp(12px,calc(var(--u)*1.05),18px);}
+  .slide.on .merge .house:nth-child(1){animation:toCenterL 1.3s cubic-bezier(.6,0,.3,1) 2.6s forwards;}
+  .slide.on .merge .house:nth-child(2){animation:toCenterC 1.3s cubic-bezier(.6,0,.3,1) 2.6s forwards;}
+  .slide.on .merge .house:nth-child(3){animation:toCenterR 1.3s cubic-bezier(.6,0,.3,1) 2.6s forwards;}
+  .slide.on .merge .cap{animation:fadeAway .5s ease 2.3s forwards;}
+  .slide.on .merge .final{animation:becomeOne 1.1s cubic-bezier(.2,.8,.2,1) 3.6s forwards;}
+  @keyframes toCenterL{to{transform:translateX(100%) scale(.55);opacity:0;}}
+  @keyframes toCenterC{to{transform:scale(.55);opacity:0;}}
+  @keyframes toCenterR{to{transform:translateX(-100%) scale(.55);opacity:0;}}
+  @keyframes fadeAway{to{opacity:0;}}
+  @keyframes becomeOne{to{opacity:1;transform:translate(-50%,-50%) scale(1);}}
+
   /* align */
   .asks{display:grid;grid-template-columns:1fr 1fr;gap:5vh 5vw;margin-top:6vh;}
   .ask{display:flex;gap:1.4vw;align-items:baseline;}
@@ -222,11 +240,18 @@
     .mnav{display:flex;}
     .cover .photo{width:100vw;right:-20vw;opacity:.35;}
     .q{padding-top:2vh;}
+    /* phones: houses stack, then they fold into one naSala below */
+    .slide.on .merge .house:nth-child(1){animation-name:toMidTop;}
+    .slide.on .merge .house:nth-child(3){animation-name:toMidBottom;}
+    @keyframes toMidTop{to{transform:translateY(100%) scale(.55);opacity:0;}}
+    @keyframes toMidBottom{to{transform:translateY(-100%) scale(.55);opacity:0;}}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     .r{transition:none;opacity:1;transform:none;filter:none;}
     .float{animation:none;}
+    .slide.on .merge .house,.slide.on .merge .cap{animation:none;}
+    .merge .final{position:static;transform:none;opacity:1;margin-top:5vh;animation:none !important;}
   }
 </style>
 </head>
@@ -262,7 +287,7 @@
   <div class="inner split">
     <div>
       <p class="eyebrow r">Ponto de partida</p>
-      <h2 class="r" style="--d:1">Desde agosto, cuido da evolução do sistema da Na&nbsp;Sala sem que isso seja um cargo</h2>
+      <h2 class="r" style="--d:1">Desde agosto, cuido da evolução do sistema da naSala sem que isso seja um cargo</h2>
       <p class="lead r" style="--d:2">Sou produtor executivo e estou cursando Processos Gerenciais na UNA.</p>
       <p class="lead r" style="--d:3;margin-top:2vh">Cada melhoria é registrada, priorizada, enviada ao Kiko com prints reais e acompanhada até a entrega.</p>
     </div>
@@ -276,8 +301,8 @@
     <p class="eyebrow r">Backlog do ERP · ago a nov/2026</p>
     <h2 class="r" style="--d:1">A função já existe na prática</h2>
     <div class="nums">
-      <div class="r" style="--d:2"><div class="num">27</div><div class="numlabel">Pontos registrados</div></div>
-      <div class="r" style="--d:3"><div class="num l">8</div><div class="numlabel">Entregues pelo time do sistema</div></div>
+      <div class="r" style="--d:2"><div class="num">27</div><div class="numlabel">Pontos de melhoria registrados</div></div>
+      <div class="r" style="--d:3"><div class="num l">8</div><div class="numlabel">Alterados no sistema</div></div>
       <div class="r" style="--d:4"><div class="num">19</div><div class="numlabel">Em aberto</div></div>
     </div>
     <div class="meter r" style="--d:5" id="meter" aria-label="8 de 27 entregues"></div>
@@ -308,7 +333,21 @@
   </div>
 </section>
 
-<!-- 5 · método -->
+<!-- 5 · o que o time já pede -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow r">Retirado das minhas avaliações de desempenho do 1º e do 2º semestre de 2026</p>
+    <h2 class="r" style="--d:1">O que o time já pede</h2>
+    <div class="quotes">
+      <div class="q r" style="--d:2"><span class="mk">“</span><p>Vejo bastante potencial para que a empresa fortaleça ainda mais a área de processos.</p><div class="src"><b>1º semestre</b> · A proposta: processos, cultura e sistemas</div></div>
+      <div class="q r" style="--d:3"><span class="mk">“</span><p>Sinto falta de uma tabela organizada e atualizada com valores de referência dos fornecedores.</p><div class="src"><b>2º semestre</b> · Frente 5: processos do dia a dia</div></div>
+      <div class="q r" style="--d:4"><span class="mk">“</span><p>Uma planilha padrão para estimativas iniciais de custo ajudaria o atendimento a avaliar a viabilidade das demandas.</p><div class="src"><b>2º semestre</b> · Frente 5: processos do dia a dia</div></div>
+      <div class="q r" style="--d:5"><span class="mk">“</span><p>Bora fazer um grupo de estudos, porque preciso de mais ajuda nisso e você tá voando!</p><div class="src"><b>2º semestre</b> · Frente 1: cultura e capacitação</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · método -->
 <section class="slide">
   <div class="inner">
     <p class="eyebrow r">Como proponho melhorias</p>
@@ -319,20 +358,6 @@
       <div class="st r" style="--d:3"><span class="ic material-symbols-rounded">lightbulb</span><div class="k">02 · Solução</div><h3>Como resolver</h3><p class="txt">Em linguagem de uso, para o time do sistema entender sem reunião extra.</p></div>
       <div class="st r" style="--d:4"><span class="ic material-symbols-rounded">trending_up</span><div class="k">03 · Ganho</div><h3>O que muda</h3><p class="txt">Para o time e para o resultado do projeto.</p></div>
       <div class="st r" style="--d:5"><span class="ic material-symbols-rounded">description</span><div class="k">04 · Decisão</div><h3>PDF curto</h3><p class="txt">Separando o que foi discutido em reunião do que é ideia própria.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · o que o time já pede -->
-<section class="slide">
-  <div class="inner">
-    <p class="eyebrow r">Retirado das minhas avaliações de desempenho do 1º e do 2º semestre de 2026</p>
-    <h2 class="r" style="--d:1">O que o time já pede</h2>
-    <div class="quotes">
-      <div class="q r" style="--d:2"><span class="mk">“</span><p>Vejo bastante potencial para que a empresa fortaleça ainda mais a área de processos.</p><div class="src"><b>1º semestre</b> · A proposta: processos, cultura e sistemas</div></div>
-      <div class="q r" style="--d:3"><span class="mk">“</span><p>Sinto falta de uma tabela organizada e atualizada com valores de referência dos fornecedores.</p><div class="src"><b>2º semestre</b> · Frente 5: processos do dia a dia</div></div>
-      <div class="q r" style="--d:4"><span class="mk">“</span><p>Uma planilha padrão para estimativas iniciais de custo ajudaria o atendimento a avaliar a viabilidade das demandas.</p><div class="src"><b>2º semestre</b> · Frente 5: processos do dia a dia</div></div>
-      <div class="q r" style="--d:5"><span class="mk">“</span><p>Bora fazer um grupo de estudos, porque preciso de mais ajuda nisso e você tá voando!</p><div class="src"><b>2º semestre</b> · Frente 1: cultura e capacitação</div></div>
     </div>
   </div>
 </section>
@@ -362,7 +387,7 @@
       <div class="word r" style="--d:2"><span class="ic material-symbols-rounded">diversity_3</span>cultura</div>
       <div class="word r" style="--d:3"><span class="ic material-symbols-rounded">computer</span>e <span class="hl">&nbsp;sistemas</span></div>
     </div>
-    <p class="lead r" style="--d:4;max-width:56ch">Responsável por implementar processos, cuidar da cultura, treinar o time e zelar pela evolução do sistema. Começando pela nSco, pensado para toda a Na&nbsp;Sala.</p>
+    <p class="lead r" style="--d:4;max-width:56ch">Responsável por implementar processos, cuidar da cultura, treinar o time e zelar pela evolução do sistema. Começando pela nSco, pensado para toda a naSala.</p>
     <img class="bigmark r" style="--d:5" src="img/logo-nasala.png" alt="naSala">
   </div>
 </section>
@@ -416,30 +441,19 @@
   </div>
 </section>
 
-<!-- 12 · indicadores -->
-<section class="slide">
-  <div class="inner">
-    <p class="eyebrow r">Como medir</p>
-    <h2 class="r" style="--d:1">Indicadores da função</h2>
-    <div class="rows">
-      <div class="row r" style="--d:2"><span class="ic sm material-symbols-rounded">timer</span><div class="t">Dias até o novo colaborador operar o ERP sozinho</div><div class="s">Qualidade do onboarding</div></div>
-      <div class="row r" style="--d:3"><span class="ic sm material-symbols-rounded">event_available</span><div class="t">Eventos fechados até 5 dias após o fim</div><div class="s">Agilidade no fechamento</div></div>
-      <div class="row r" style="--d:4"><span class="ic sm material-symbols-rounded">bar_chart</span><div class="t">Itens especificados e testados por mês</div><div class="s">Ritmo de evolução do sistema</div></div>
-      <div class="row r" style="--d:5"><span class="ic sm material-symbols-rounded">school</span><div class="t">Treinamentos realizados e participação</div><div class="s">Alcance da capacitação</div></div>
-    </div>
-  </div>
-</section>
-
 <!-- 13 · visão e casas -->
 <section class="slide">
   <div class="inner">
     <p class="eyebrow r">Visão</p>
-    <h2 class="r" style="--d:1">Começa na nSco, pensado para a Na&nbsp;Sala</h2>
-    <p class="lead r" style="--d:2;max-width:64ch">Primeiro na nSco, onde conheço a operação. Depois nas outras casas, entendendo como cada uma trabalha. No futuro, um jeito de trabalhar comum à Na&nbsp;Sala e, quem sabe, ao Grupo Chalezinho.</p>
-    <div class="houses">
-      <div class="house r" style="--d:3"><div class="logo"><img src="img/logo-nsco.png" alt="nSco."></div><div><h3>nSco-BH e nSco-SP</h3><p class="txt">Brand experience</p></div></div>
-      <div class="house r" style="--d:4"><div class="logo"><img src="img/logo-cidade.png" alt="Cidade"></div><div><h3>Cidade</h3><p class="txt">Pessoas, cultura e eventos</p></div></div>
-      <div class="house r" style="--d:5"><div class="logo"><img src="img/logo-nasala.png" alt="naSala"></div><div><h3>nSEventos</h3><p class="txt">Pessoas, cultura e eventos</p></div></div>
+    <h2 class="r" style="--d:1">Começa na nSco, pensado para a naSala</h2>
+    <p class="lead r" style="--d:2;max-width:64ch">Primeiro na nSco, depois proposto para todas as casas, montando um futuro naSala. E, quem sabe, para o Grupo Chalezinho.</p>
+    <div class="merge r" style="--d:3">
+      <div class="houses">
+        <div class="house"><div class="logo"><img src="img/logo-nsco.png" alt="nSco."></div><div class="cap"><h3>nSco-BH e nSco-SP</h3><p class="txt">Brand experience</p></div></div>
+        <div class="house"><div class="logo"><img src="img/logo-cidade.png" alt="Cidade"></div><div class="cap"><h3>Cidade</h3><p class="txt">Pessoas, cultura e eventos</p></div></div>
+        <div class="house"><div class="logo"><img src="img/logo-nasala.png" alt="naSala"></div><div class="cap"><h3>nSEventos</h3><p class="txt">Pessoas, cultura e eventos</p></div></div>
+      </div>
+      <div class="final"><img src="img/logo-nasala.png" alt="naSala"></div>
     </div>
   </div>
 </section>
@@ -452,9 +466,9 @@
       <h2 class="r" style="--d:1">O que precisamos alinhar</h2>
       <div class="asks">
         <div class="ask r" style="--d:2"><div class="n">1</div><div class="t">Começar a movimentação interna</div></div>
-        <div class="ask r" style="--d:3"><div class="n">2</div><div class="t">Definição de escopo e organograma da equipe</div></div>
+        <div class="ask r" style="--d:3"><div class="n">2</div><div class="t">Definição de escopo, organograma e nova remuneração</div></div>
         <div class="ask r" style="--d:4"><div class="n">3</div><div class="t">Montagem da job description</div></div>
-        <div class="ask r" style="--d:5"><div class="n">4</div><div class="t">Remuneração</div></div>
+        <div class="ask r" style="--d:5"><div class="n">4</div><div class="t">Plano de carreira</div></div>
       </div>
     </div>
     <div class="art r" style="--d:4"><span class="ic big float material-symbols-rounded">forum</span></div>
@@ -467,7 +481,7 @@
   <div class="inner">
     <p class="eyebrow r">Em resumo</p>
     <h2 class="r" style="--d:1">Dar nome, tempo e método<br>ao que já acontece.</h2>
-    <div class="sign r" style="--d:3"><img src="img/logo-nasala.png" alt="naSala"><span>Muito obrigado pela oportunidade. Gabriel de Oliveira Moraes · nSco., uma casa Na&nbsp;Sala · 2026</span></div>
+    <div class="sign r" style="--d:3"><img src="img/logo-nasala.png" alt="naSala"><span>Muito obrigado pela oportunidade.<br>Gabriel de Oliveira Moraes</span></div>
   </div>
 </section>
 
