@@ -216,6 +216,40 @@
   .sign span{font-size:clamp(14px,calc(var(--u)*1.2),21px);color:var(--soft);}
 
   /* ---------- phones and portrait screens ---------- */
+  /* list of problems, icon beside text */
+  .items{display:grid;gap:4.5vh 4vw;margin-top:5vh;}
+  .items.c2{grid-template-columns:1fr 1fr;}
+  .item{display:flex;gap:1.4vw;align-items:flex-start;}
+
+  /* context facts */
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:3vw;margin-top:6vh;}
+  .fact{border-top:1px solid var(--line);padding-top:2.4vh;}
+  .fn{font-size:clamp(54px,calc(var(--u)*8),150px);font-weight:800;line-height:.9;letter-spacing:-.04em;}
+  .fn.l{color:var(--lime);}
+  .fl{font-size:clamp(15px,calc(var(--u)*1.4),25px);color:var(--soft);margin-top:1.2vh;}
+  /* real case */
+  .case{margin-top:4vh;border-left:3px solid var(--lime);padding-left:1.6vw;max-width:46ch;}
+  .case p{margin:0;font-size:clamp(17px,calc(var(--u)*1.75),31px);line-height:1.38;color:var(--ink);font-weight:500;}
+  /* role as title */
+  .title-role{font-size:clamp(36px,calc(var(--u)*6.2),118px);line-height:1;}
+  /* three pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4vw;margin-top:5.5vh;}
+  .pillar .ic{margin-bottom:2.2vh;}
+  .pillar h3{font-size:clamp(22px,calc(var(--u)*2.4),44px);}
+  .rh{display:flex;gap:1.2vw;align-items:center;margin-top:5.5vh;padding-top:3vh;border-top:1px solid var(--line);}
+  .rh p{margin:0;font-size:clamp(15px,calc(var(--u)*1.35),24px);color:var(--soft);line-height:1.4;}
+  .rh b{color:var(--lime);font-weight:600;}
+  /* real example label */
+  .k.ex{margin-top:4.5vh;margin-bottom:0;}
+  .ex + .flow{margin-top:2.6vh;}
+  /* indicators inside the plan */
+  .indic{display:flex;flex-wrap:wrap;align-items:center;gap:1.2vh .8vw;margin-top:5vh;}
+  .indic .k{margin:0 .8vw 0 0;}
+  /* the decision */
+  .decide{display:inline-flex;align-items:center;gap:.6em;margin-top:4vh;font-size:clamp(20px,calc(var(--u)*2.3),42px);font-weight:700;color:var(--bg);background:var(--lime);border-radius:999px;padding:.4em .9em .4em .6em;}
+  .decide .material-symbols-rounded{font-size:1.2em;}
+  .decide + .asks{margin-top:4.5vh;}
+
   /* Phone version: its own type scale, every screen fits one phone screen, one swipe per screen.
      Nothing here touches the computer version. */
   @media (max-width:820px), (max-aspect-ratio:1/1){
@@ -309,6 +343,27 @@
     .sign{margin-top:28px;gap:14px;}
     .sign img{height:30px;}
     .sign span{font-size:13px;}
+    .items.c2{grid-template-columns:1fr;gap:13px;margin-top:16px;}
+    .item{gap:14px;}
+    .facts{grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;}
+    .fact{padding-top:10px;}
+    .fn{font-size:44px;}
+    .fl{font-size:13px;margin-top:4px;}
+    .case{margin-top:16px;padding-left:12px;}
+    .case p{font-size:15px;}
+    .title-role{font-size:34px;}
+    .pillars{grid-template-columns:1fr;gap:16px;margin-top:18px;}
+    .pillar{display:grid;grid-template-columns:auto 1fr;column-gap:14px;}
+    .pillar .ic{grid-row:span 2;margin:0;}
+    .pillar h3{font-size:17px;}
+    .rh{margin-top:18px;padding-top:14px;gap:12px;}
+    .rh p{font-size:13px;}
+    .k.ex{margin-top:16px;}
+    .ex + .flow{margin-top:10px;}
+    .indic{margin-top:16px;gap:6px;}
+    .indic .k{width:100%;margin:0 0 2px;}
+    .decide{font-size:17px;margin-top:16px;}
+    .decide + .asks{margin-top:18px;}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
@@ -339,32 +394,139 @@
   <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1670028514318-0ac718c0590d?w=1800&q=70&auto=format&fit=crop')"></div>
   <div class="inner">
     <img class="mark r" src="img/logo-nsco.png" alt="nSco.">
-    <p class="eyebrow r" style="--d:1">Proposta de função</p>
-    <h1 class="r" style="--d:2">Nova proposta<br>de função</h1>
-    <p class="role r" style="--d:3">Especialista em Processos e Sistemas</p>
+    <p class="eyebrow r" style="--d:1">Proposta</p>
+    <h1 class="r" style="--d:2">Estruturar<br>para crescer</h1>
+    <p class="role r" style="--d:3">Uma proposta para a evolução dos processos, sistemas e operação da nSco</p>
     <p class="byline r" style="--d:4">Gabriel de Oliveira Moraes · 2026</p>
   </div>
   <p class="hint r" style="--d:5"><span class="pc">Role ou use as setas</span><span class="ph">Deslize ou use as setas</span><span class="material-symbols-rounded">south</span></p>
 </section>
 
-<!-- 2 · ponto de partida -->
+<!-- 2 · contexto -->
 <section class="slide">
-  <div class="inner split">
-    <div>
-      <p class="eyebrow r">Ponto de partida</p>
-      <h2 class="r" style="--d:1">Desde agosto, cuido da evolução do sistema da naSala sem que isso seja um cargo</h2>
-      <p class="lead r" style="--d:2">Sou produtor executivo e estou cursando Processos Gerenciais na UNA.</p>
-      <p class="lead r" style="--d:3;margin-top:2vh">Cada melhoria é registrada, priorizada, enviada ao Kiko com prints reais e acompanhada até a entrega.</p>
+  <div class="inner">
+    <p class="eyebrow r">Contexto</p>
+    <h2 class="r" style="--d:1">A operação precisa evoluir junto com o negócio</h2>
+    <p class="lead r" style="--d:2;max-width:60ch">À medida que a casa cresce, aumentam a complexidade dos projetos, o alinhamento entre equipes e a dependência de sistemas e processos.</p>
+    <div class="facts">
+      <div class="fact r" style="--d:3"><div class="fn">100</div><div class="fl">pessoas</div></div>
+      <div class="fact r" style="--d:4"><div class="fn">2</div><div class="fl">cidades, BH e São Paulo</div></div>
+      <div class="fact r" style="--d:5"><div class="fn">4</div><div class="fl">casas na naSala</div></div>
+      <div class="fact r" style="--d:6"><div class="fn l">1</div><div class="fl">sistema em evolução</div></div>
     </div>
-    <div class="art r" style="--d:3"><span class="ic big float material-symbols-rounded">edit_note</span></div>
   </div>
 </section>
 
-<!-- 3 · números e entregas -->
+<!-- 3 · a dor -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow r">O problema</p>
+    <h2 class="r" style="--d:1">Quando ninguém é responsável, todos precisam resolver</h2>
+    <p class="lead r" style="--d:2;max-width:62ch">Atividades essenciais estão espalhadas entre pessoas que já têm outras responsabilidades. Melhorias, padronização, treinamento e integração de quem chega dependem de iniciativa individual.</p>
+    <div class="items c2">
+      <div class="item r" style="--d:3"><span class="ic material-symbols-rounded">dns</span><div><h3>O ERP evolui no tempo que sobra</h3><p class="txt">Sem dono, as melhorias andam quando alguém consegue parar para isso.</p></div></div>
+      <div class="item r" style="--d:4"><span class="ic material-symbols-rounded">school</span><div><h3>Cada um aprende o sistema do seu jeito</h3><p class="txt">Não há treinamento padrão, e o sistema muda muito, o que gera receio.</p></div></div>
+      <div class="item r" style="--d:5"><span class="ic material-symbols-rounded">rocket_launch</span><div><h3>Quem chega não tem trilha</h3><p class="txt">Ainda não há um caminho prático para aprender o dia a dia.</p></div></div>
+      <div class="item r" style="--d:6"><span class="ic material-symbols-rounded">location_city</span><div><h3>BH e São Paulo, cada um de um jeito</h3><p class="txt">Quem está em cada cidade precisa trabalhar do mesmo jeito.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · evidência: o time já pede -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow r">Evidência · avaliações de desempenho do 1º e do 2º semestre de 2026</p>
+    <h2 class="r" style="--d:1">Essa necessidade já é percebida pelo time</h2>
+    <div class="quotes">
+      <div class="q r" style="--d:2"><span class="mk">“</span><p>Vejo bastante potencial para que a empresa fortaleça ainda mais a área de processos.</p><div class="src"><b>1º semestre</b> · Avaliação de desempenho 2026</div></div>
+      <div class="q r" style="--d:3"><span class="mk">“</span><p>Sinto falta de uma tabela organizada e atualizada com valores de referência dos fornecedores.</p><div class="src"><b>2º semestre</b> · Avaliação de desempenho 2026</div></div>
+      <div class="q r" style="--d:4"><span class="mk">“</span><p>Uma planilha padrão para estimativas iniciais de custo ajudaria o atendimento a avaliar a viabilidade das demandas.</p><div class="src"><b>2º semestre</b> · Avaliação de desempenho 2026</div></div>
+      <div class="q r" style="--d:5"><span class="mk">“</span><p>Bora fazer um grupo de estudos, porque preciso de mais ajuda nisso e você tá voando!</p><div class="src"><b>2º semestre</b> · Avaliação de desempenho 2026</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · impacto -->
+<section class="slide">
+  <div class="inner statement">
+    <div>
+      <p class="eyebrow r">Impacto</p>
+      <h2 class="r" style="--d:1">Quanto custa continuar assim?</h2>
+      <div class="case r" style="--d:2">
+        <div class="k">Caso real</div>
+        <p>A operação de São Paulo ainda não usa o ERP. Sem o sistema, o controle financeiro dos projetos fica sem padrão, e isso já está gerando perda de dinheiro.</p>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule r" style="--d:3"><span class="ic material-symbols-rounded">replay</span><div><h3>Retrabalho</h3><p class="txt">Refazer o que já foi feito, porque não havia um padrão.</p></div></div>
+      <div class="rule r" style="--d:4"><span class="ic material-symbols-rounded">person_remove</span><div><h3>Turnover</h3><p class="txt">Pessoas saindo levam conhecimento e clima, e cada saída recomeça a integração do zero.</p></div></div>
+      <div class="rule r" style="--d:5"><span class="ic material-symbols-rounded">person_pin</span><div><h3>Dependência de pessoas específicas</h3><p class="txt">Quando só uma pessoa sabe fazer, a operação para junto com ela.</p></div></div>
+      <div class="rule r" style="--d:6"><span class="ic material-symbols-rounded">hourglass_bottom</span><div><h3>Integração lenta</h3><p class="txt">Quem chega demora mais para operar sozinho.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · oportunidade -->
+<section class="slide">
+  <div class="inner statement">
+    <div>
+      <p class="eyebrow r">A oportunidade</p>
+      <h2 class="r" style="--d:1">Do reativo para o <span class="hl">preventivo</span></h2>
+      <p class="lead r" style="--d:2">Processo não é burocracia. É o que deixa a gente crescer sem perder o controle: em vez de correr para segurar as pontas quando algo falha, a casa passa a identificar, priorizar e melhorar de forma contínua.</p>
+    </div>
+    <div class="rules">
+      <div class="rule r" style="--d:3"><span class="ic material-symbols-rounded">shield</span><div><h3>Prevenir</h3><p class="txt">Evitar o erro antes de virar retrabalho, em vez de remediar depois.</p></div></div>
+      <div class="rule r" style="--d:4"><span class="ic material-symbols-rounded">auto_awesome</span><div><h3>Poucos e simples</h3><p class="txt">Só o processo que resolve um problema real, e que todo mundo saiba usar.</p></div></div>
+      <div class="rule r" style="--d:5"><span class="ic material-symbols-rounded">eco</span><div><h3>Para crescer</h3><p class="txt">Uma casa com 100 pessoas não se organiza no improviso.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · a proposta -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow r">A proposta</p>
+    <h2 class="title-role r" style="--d:1">Especialista em <span class="hl">Processos e Sistemas</span></h2>
+    <p class="lead r" style="--d:2;max-width:58ch">Uma função dedicada a transformar as necessidades da operação em melhorias estruturadas, conectando pessoas, processos e tecnologia. Começando pela nSco, pensada para toda a naSala.</p>
+    <img class="bigmark r" style="--d:3" src="img/logo-nasala.png" alt="naSala">
+  </div>
+</section>
+
+<!-- 8 · três pilares -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow r">Escopo</p>
+    <h2 class="r" style="--d:1">Três pilares de atuação</h2>
+    <div class="pillars">
+      <div class="pillar r" style="--d:2"><span class="ic material-symbols-rounded">checklist</span><h3>Processos</h3><p class="txt">Padronização, documentação e melhoria contínua de orçamento, contratação, pagamento e fechamento.</p></div>
+      <div class="pillar r" style="--d:3"><span class="ic material-symbols-rounded">dns</span><h3>Sistemas</h3><p class="txt">Evolução do ERP e adoção em BH e São Paulo: backlog, testes, acessos, automação e uso de IA.</p></div>
+      <div class="pillar r" style="--d:4"><span class="ic material-symbols-rounded">school</span><h3>Capacitação</h3><p class="txt">Onboarding em fases, com evento teste e padrinho. Treinamentos de IA e do sistema.</p></div>
+    </div>
+    <div class="rh r" style="--d:5"><span class="ic sm material-symbols-rounded">diversity_3</span><p><b>Em parceria com o RH:</b> ouvir o time, manter as pessoas perto e entender as dores. Cultura e comunicação interna seguem com o RH.</p></div>
+  </div>
+</section>
+
+<!-- 9 · como funciona -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow r">Como funciona na prática</p>
+    <h2 class="r" style="--d:1">A forma que já fazemos <span class="hl">(e como proponho que seja feito por todos)</span></h2>
+    <p class="lead r" style="--d:2;max-width:62ch;margin-top:2.6vh">Quem tiver um problema manda junto uma possível solução. Uma pessoa canaliza, filtra e prioriza. Assim nem tudo cai direto no Kiko, e a reclamação de que "não funciona" vira melhoria.</p>
+    <p class="k ex r" style="--d:3">Exemplo real · histórico de valores do orçamento</p>
+    <div class="flow">
+      <div class="st r" style="--d:3"><span class="ic material-symbols-rounded">search</span><div class="k">01 · Problema</div><h3>O que trava</h3><p class="txt">Alterar uma linha de R$ 28 mil para R$ 10 mil não aparecia no histórico.</p></div>
+      <div class="st r" style="--d:4"><span class="ic material-symbols-rounded">lightbulb</span><div class="k">02 · Solução</div><h3>Como resolver</h3><p class="txt">Registrar quem alterou, o valor anterior, o valor novo e quando.</p></div>
+      <div class="st r" style="--d:5"><span class="ic material-symbols-rounded">trending_up</span><div class="k">03 · Ganho</div><h3>O que muda</h3><p class="txt">Rastreabilidade: dá para saber quem mudou o quê no orçamento.</p></div>
+      <div class="st r" style="--d:6"><span class="ic material-symbols-rounded">task_alt</span><div class="k">04 · Entrega</div><h3>Já em uso</h3><p class="txt">Registrado, priorizado e entregue pelo time do sistema.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · validação -->
 <section class="slide">
   <div class="inner">
     <p class="eyebrow r">Backlog do ERP · ago a nov/2026</p>
-    <h2 class="r" style="--d:1">A função já existe na prática</h2>
+    <h2 class="r" style="--d:1">Essa solução já começou a ser validada</h2>
     <div class="nums">
       <div class="r" style="--d:2"><div class="num">27</div><div class="numlabel">Pontos de melhoria registrados</div></div>
       <div class="r" style="--d:3"><div class="num l">8</div><div class="numlabel">Alterados no sistema</div></div>
@@ -384,11 +546,27 @@
   </div>
 </section>
 
-<!-- 4 · o que já foi dito -->
+<!-- 11 · por que eu -->
+<section class="slide">
+  <div class="inner statement">
+    <div>
+      <p class="eyebrow r">O candidato</p>
+      <h2 class="r" style="--d:1">Por que me candidato a essa função</h2>
+      <p class="lead r" style="--d:2">Desde agosto, cuido da evolução do sistema da naSala sem que isso seja um cargo.</p>
+    </div>
+    <div class="rules">
+      <div class="rule r" style="--d:3"><span class="ic material-symbols-rounded">event</span><div><h3>Conheço a operação por dentro</h3><p class="txt">Sou produtor executivo: orçamento, fornecedores e campo fazem parte do meu dia a dia.</p></div></div>
+      <div class="rule r" style="--d:4"><span class="ic material-symbols-rounded">school</span><div><h3>Formação na área</h3><p class="txt">Estou cursando Processos Gerenciais na UNA.</p></div></div>
+      <div class="rule r" style="--d:5"><span class="ic material-symbols-rounded">task_alt</span><div><h3>Método que já roda</h3><p class="txt">Cada melhoria é registrada, priorizada, enviada ao Kiko com prints reais e acompanhada até a entrega.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · prova social -->
 <section class="slide">
   <div class="inner">
     <p class="eyebrow r">Nas palavras do time · avaliações de desempenho do 1º e do 2º semestre de 2026</p>
-    <h2 class="r" style="--d:1">O que já foi dito</h2>
+    <h2 class="r" style="--d:1">Uma competência reconhecida pelo time</h2>
     <div class="quotes">
       <div class="q r" style="--d:2"><span class="mk">“</span><p>O verdadeiro rei dos processos dentro do time.</p><div class="src"><b>1º semestre</b> · Avaliação de desempenho 2026</div></div>
       <div class="q r" style="--d:3"><span class="mk">“</span><p>É daqueles que não solta a mão de ninguém.</p><div class="src"><b>2º semestre</b> · Avaliação de desempenho 2026</div></div>
@@ -398,115 +576,28 @@
   </div>
 </section>
 
-<!-- 5 · o que o time já pede -->
+<!-- 13 · plano de 90 dias -->
 <section class="slide">
   <div class="inner">
-    <p class="eyebrow r">Retirado das minhas avaliações de desempenho do 1º e do 2º semestre de 2026</p>
-    <h2 class="r" style="--d:1">O que o time já pede</h2>
-    <div class="quotes">
-      <div class="q r" style="--d:2"><span class="mk">“</span><p>Vejo bastante potencial para que a empresa fortaleça ainda mais a área de processos.</p><div class="src"><b>1º semestre</b> · A proposta: processos, cultura e sistemas</div></div>
-      <div class="q r" style="--d:3"><span class="mk">“</span><p>Sinto falta de uma tabela organizada e atualizada com valores de referência dos fornecedores.</p><div class="src"><b>2º semestre</b> · Frente 5: processos do dia a dia</div></div>
-      <div class="q r" style="--d:4"><span class="mk">“</span><p>Uma planilha padrão para estimativas iniciais de custo ajudaria o atendimento a avaliar a viabilidade das demandas.</p><div class="src"><b>2º semestre</b> · Frente 5: processos do dia a dia</div></div>
-      <div class="q r" style="--d:5"><span class="mk">“</span><p>Bora fazer um grupo de estudos, porque preciso de mais ajuda nisso e você tá voando!</p><div class="src"><b>2º semestre</b> · Frente 1: cultura e capacitação</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · método -->
-<section class="slide">
-  <div class="inner">
-    <p class="eyebrow r">Como proponho melhorias</p>
-    <h2 class="r" style="--d:1">A forma que já fazemos <span class="hl">(e como proponho que seja feito por todos)</span></h2>
-    <p class="lead r" style="--d:2;max-width:62ch;margin-top:2.6vh">Quem tiver um problema manda junto uma possível solução. Uma pessoa canaliza, filtra e prioriza. Assim nem tudo cai direto no Kiko, e a reclamação de que "não funciona" vira melhoria.</p>
-    <div class="flow">
-      <div class="st r" style="--d:2"><span class="ic material-symbols-rounded">search</span><div class="k">01 · Problema</div><h3>O que trava</h3><p class="txt">Descrito a partir do uso real, com prints do sistema.</p></div>
-      <div class="st r" style="--d:3"><span class="ic material-symbols-rounded">lightbulb</span><div class="k">02 · Solução</div><h3>Como resolver</h3><p class="txt">Em linguagem de uso, para o time do sistema entender sem reunião extra.</p></div>
-      <div class="st r" style="--d:4"><span class="ic material-symbols-rounded">trending_up</span><div class="k">03 · Ganho</div><h3>O que muda</h3><p class="txt">Para o time e para o resultado do projeto.</p></div>
-      <div class="st r" style="--d:5"><span class="ic material-symbols-rounded">description</span><div class="k">04 · Decisão</div><h3>PDF curto</h3><p class="txt">Separando o que foi discutido em reunião do que é ideia própria.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7 · processo não é burocracia -->
-<section class="slide">
-  <div class="inner statement">
-    <div>
-      <p class="eyebrow r">Como eu vejo processo</p>
-      <h2 class="r" style="--d:1">Processo não é <span class="hl">burocracia</span></h2>
-      <p class="lead r" style="--d:2">É o que deixa a gente crescer sem perder o controle. Sem processo, cada um roda seus próprios afazeres até algo falhar, e aí todo mundo corre para segurar as pontas.</p>
-    </div>
-    <div class="rules">
-      <div class="rule r" style="--d:3"><span class="ic material-symbols-rounded">shield</span><div><h3>Prevenir</h3><p class="txt">Evitar o erro antes de virar retrabalho, em vez de remediar depois.</p></div></div>
-      <div class="rule r" style="--d:4"><span class="ic material-symbols-rounded">auto_awesome</span><div><h3>Poucos e simples</h3><p class="txt">Só o processo que resolve um problema real, e que todo mundo saiba usar.</p></div></div>
-      <div class="rule r" style="--d:5"><span class="ic material-symbols-rounded">eco</span><div><h3>Para crescer</h3><p class="txt">Uma casa com 100 pessoas não se organiza no improviso.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 · a proposta -->
-<section class="slide">
-  <div class="inner">
-    <p class="eyebrow r">A proposta</p>
-    <div class="words">
-      <div class="word r" style="--d:1"><span class="ic material-symbols-rounded">settings</span>Processos,</div>
-      <div class="word r" style="--d:2"><span class="ic material-symbols-rounded">diversity_3</span>cultura</div>
-      <div class="word r" style="--d:3"><span class="ic material-symbols-rounded">computer</span>e <span class="hl">&nbsp;sistemas</span></div>
-    </div>
-    <p class="lead r" style="--d:4;max-width:56ch">Responsável por implementar processos, cuidar da cultura, treinar o time e zelar pela evolução do sistema. Começando pela nSco, pensado para toda a naSala.</p>
-    <img class="bigmark r" style="--d:5" src="img/logo-nasala.png" alt="naSala">
-  </div>
-</section>
-
-<!-- 9 · as cinco frentes, que hoje não têm dono -->
-<section class="slide">
-  <div class="inner">
-    <p class="eyebrow r">Escopo · 5 frentes que hoje não têm dono</p>
-    <h2 class="r" style="--d:1">Onde a função atua</h2>
-    <div class="fronts">
-      <div class="front r" style="--d:2"><span class="ic material-symbols-rounded">school</span><div class="k">01</div><h3>Cultura e capacitação</h3><p class="txt">Combinados da casa, para quem chega se sentir parte. Treinamentos de IA e do sistema.</p></div>
-      <div class="front r" style="--d:3"><span class="ic material-symbols-rounded">rocket_launch</span><div class="k">02</div><h3>Onboarding</h3><p class="txt">Trilha prática em fases, geral e por área, até a pessoa operar sozinha.</p></div>
-      <div class="front r" style="--d:4"><span class="ic material-symbols-rounded">cake</span><div class="k">03</div><h3>Rotina da casa</h3><p class="txt">Aniversariantes, recados, informativo da TV e datas internas, junto com o RH do grupo.</p></div>
-      <div class="front r" style="--d:5"><span class="ic material-symbols-rounded">dns</span><div class="k">04</div><h3>Evolução do ERP</h3><p class="txt">Backlog, testes, acessos, segurança e política de IA. É a frente que já roda hoje.</p></div>
-      <div class="front r" style="--d:6"><span class="ic material-symbols-rounded">checklist</span><div class="k">05</div><h3>Processos do dia a dia</h3><p class="txt">Orçamento, contratação, pagamento e fechamento, do mesmo jeito em BH e São Paulo.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 10 · onboarding -->
-<section class="slide">
-  <div class="inner">
-    <p class="eyebrow r">Onboarding</p>
-    <h2 class="r" style="--d:1">Aprender fazendo, em fases</h2>
-    <div class="tl n5">
-      <div class="p r" style="--d:2"><div class="n">1</div><h3>Por quê</h3><p class="txt">Entender o que está em jogo e o que dá errado quando erra.</p></div>
-      <div class="p r" style="--d:3"><div class="n">2</div><h3>Eu mostro</h3><p class="txt">Faço com a pessoa olhando, explicando cada passo.</p></div>
-      <div class="p r" style="--d:4"><div class="n">3</div><h3>Fazemos juntos</h3><p class="txt">A pessoa faz comigo do lado.</p></div>
-      <div class="p r" style="--d:5"><div class="n">4</div><h3>Você faz</h3><p class="txt">Acompanho e só entro se precisar.</p></div>
-      <div class="p f r" style="--d:6"><div class="n">5</div><h3>Revisamos</h3><p class="txt">Bateu o critério combinado, a pessoa segue sozinha.</p></div>
-    </div>
-    <div class="pair">
-      <div class="rule r" style="--d:6"><span class="ic material-symbols-rounded">science</span><div><h3>Evento teste no sistema</h3><p class="txt">Um evento fictício para treinar orçamento, nota fiscal, pagamento, reembolso e Uber, sem gerar pagamento real.</p></div></div>
-      <div class="rule r" style="--d:7"><span class="ic material-symbols-rounded">handshake</span><div><h3>Padrinho e critério</h3><p class="txt">Cada pessoa nova tem alguém de referência, e a autonomia vem com critério claro.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 · como começa -->
-<section class="slide">
-  <div class="inner">
-    <p class="eyebrow r">Transição e primeiros 90 dias</p>
-    <h2 class="r" style="--d:1">Sem buraco na produção</h2>
+    <p class="eyebrow r">Implementação</p>
+    <h2 class="r" style="--d:1">Plano de 90 dias, sem buraco na produção</h2>
     <div class="tl n5">
       <div class="p f r" style="--d:2"><div class="k">Hoje</div><h3>Produção e ERP em paralelo</h3><p class="txt">Produzo eventos e cuido do sistema no tempo que sobra.</p></div>
       <div class="p r" style="--d:3"><div class="k">Transição</div><h3>Sigo nos projetos em andamento</h3><p class="txt">Sem eventos novos, até o novo produtor chegar. Ele é o primeiro da trilha.</p></div>
-      <div class="p r" style="--d:4"><div class="k">30 dias</div><ul><li>Revisão de segurança do ERP</li><li>Diagnóstico dos processos e das dores do time</li></ul></div>
+      <div class="p r" style="--d:4"><div class="k">30 dias</div><ul><li>Diagnóstico dos processos e das dores do time</li><li>Revisão de segurança do ERP</li></ul></div>
       <div class="p r" style="--d:5"><div class="k">60 dias</div><ul><li>Trilha de onboarding e manual do ERP prontos</li><li>Primeiro treinamento de IA e sistema</li></ul></div>
-      <div class="p r" style="--d:6"><div class="k">90 dias</div><ul><li>Combinados da casa documentados</li><li>Calendário de endomarketing com o RH</li><li>Indicadores rodando</li></ul></div>
+      <div class="p r" style="--d:6"><div class="k">90 dias</div><ul><li>Combinados da casa documentados</li><li>Avaliação dos resultados e próxima etapa</li></ul></div>
+    </div>
+    <div class="indic r" style="--d:7">
+      <span class="k">Como vamos medir</span>
+      <span class="chip"><span class="material-symbols-rounded">timer</span>Tempo até quem chega operar sozinho</span>
+      <span class="chip"><span class="material-symbols-rounded">bar_chart</span>Melhorias entregues por mês</span>
+      <span class="chip"><span class="material-symbols-rounded">dns</span>Adoção do ERP em BH e São Paulo</span>
     </div>
   </div>
 </section>
 
-<!-- 13 · visão e casas -->
+<!-- 14 · visão -->
 <section class="slide">
   <div class="inner">
     <p class="eyebrow r">Visão</p>
@@ -523,24 +614,25 @@
   </div>
 </section>
 
-<!-- 14 · alinhar -->
+<!-- 15 · decisão -->
 <section class="slide">
   <div class="inner split" style="grid-template-columns:2.6fr 1fr;">
     <div>
       <p class="eyebrow r">Próximos passos</p>
-      <h2 class="r" style="--d:1">O que precisamos alinhar</h2>
+      <h2 class="r" style="--d:1">O que proponho decidir</h2>
+      <div class="decide r" style="--d:2"><span class="material-symbols-rounded">verified</span>Aprovar a criação da função</div>
       <div class="asks">
-        <div class="ask r" style="--d:2"><div class="n">1</div><div class="t">Começar a movimentação interna</div></div>
-        <div class="ask r" style="--d:3"><div class="n">2</div><div class="t">Definição de escopo, organograma e nova remuneração</div></div>
-        <div class="ask r" style="--d:4"><div class="n">3</div><div class="t">Montagem da job description</div></div>
-        <div class="ask r" style="--d:5"><div class="n">4</div><div class="t">Plano de carreira</div></div>
+        <div class="ask r" style="--d:3"><div class="n">1</div><div class="t">Começar a movimentação interna</div></div>
+        <div class="ask r" style="--d:4"><div class="n">2</div><div class="t">Definição de escopo, organograma e nova remuneração</div></div>
+        <div class="ask r" style="--d:5"><div class="n">3</div><div class="t">Montagem da job description</div></div>
+        <div class="ask r" style="--d:6"><div class="n">4</div><div class="t">Plano de carreira</div></div>
       </div>
     </div>
-    <div class="art r" style="--d:4"><span class="ic big float material-symbols-rounded">forum</span></div>
+    <div class="art r" style="--d:4"><span class="ic big float material-symbols-rounded">handshake</span></div>
   </div>
 </section>
 
-<!-- 15 · fechamento -->
+<!-- 16 · fechamento -->
 <section class="slide closing">
   <div class="photo" style="background-image:url('https://images.unsplash.com/photo-1651439364160-6f7989b33a4b?w=1800&q=70&auto=format&fit=crop')"></div>
   <div class="inner">
