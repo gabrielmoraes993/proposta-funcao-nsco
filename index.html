@@ -189,11 +189,20 @@
   .sign img{height:clamp(30px,calc(var(--u)*3.4),62px);}
   .sign span{font-size:clamp(14px,calc(var(--u)*1.2),21px);color:var(--soft);}
 
+  /* ---------- quotes from the performance reviews ---------- */
+  .quotes{display:grid;grid-template-columns:1fr 1fr;gap:5vh 5vw;margin-top:5vh;}
+  .q{border-top:1px solid var(--line);padding-top:2.6vh;}
+  .q .mk{display:block;font-size:clamp(44px,calc(var(--u)*5.4),100px);font-weight:800;line-height:.7;height:.42em;color:var(--lime);}
+  .q p{margin:0;font-size:clamp(17px,calc(var(--u)*1.8),32px);line-height:1.32;font-weight:500;color:var(--ink);text-wrap:pretty;}
+  .q .src{margin-top:1.6vh;font-family:'Oswald',Arial,sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+          font-size:clamp(11px,calc(var(--u)*.9),15px);color:var(--muted);}
+  .q .src b{color:var(--lime);font-weight:500;}
+
   /* ---------- small screens: let slides grow, stack everything ---------- */
   @media (max-width:820px), (max-aspect-ratio:1/1){
     html{scroll-snap-type:y proximity;}
     .slide{height:auto;min-height:100svh;padding-block:12vh 10vh;}
-    .split,.statement,.notes,.asks,.items.c2,.items.c3,.checks{grid-template-columns:1fr;}
+    .split,.statement,.notes,.asks,.items.c2,.items.c3,.checks,.quotes{grid-template-columns:1fr;}
     .items.c5{grid-template-columns:1fr 1fr;}
     .nums{grid-template-columns:1fr 1fr 1fr;gap:4vw;}
     .flow,.tl.n5,.tl.n3{grid-template-columns:1fr;gap:4vh;}
@@ -283,6 +292,20 @@
   </div>
 </section>
 
+<!-- como o time me vê -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow r">Nas palavras do time</p>
+    <h2 class="r" style="--d:1">O que já foi dito</h2>
+    <div class="quotes">
+      <div class="q r" style="--d:2"><span class="mk">“</span><p>O verdadeiro rei dos processos dentro do time.</p><div class="src">Avaliação de desempenho · 2026</div></div>
+      <div class="q r" style="--d:3"><span class="mk">“</span><p>É daqueles que não solta a mão de ninguém.</p><div class="src">Avaliação de desempenho · 2026</div></div>
+      <div class="q r" style="--d:4"><span class="mk">“</span><p>Curioso, mestre da organização e cheio de ideias novas.</p><div class="src">Avaliação de desempenho · 2026</div></div>
+      <div class="q r" style="--d:5"><span class="mk">“</span><p>Essa energia e essa disposição dele acabam puxando o time junto.</p><div class="src">Avaliação de desempenho · 2026</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- 5 · método -->
 <section class="slide">
   <div class="inner">
@@ -307,6 +330,20 @@
       <div class="item r" style="--d:3"><img class="emo" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Laptop/3D/laptop_3d.png" alt=""><div><h3>Uso do naSala</h3><p class="txt">Não há treinamento padrão. Cada um aprende do seu jeito, e o sistema muda muito, o que gera receio.</p></div></div>
       <div class="item r" style="--d:4"><img class="emo" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Birthday%20cake/3D/birthday_cake_3d.png" alt=""><div><h3>Demandas da casa</h3><p class="txt">O RH é do Grupo Chalezinho. Aniversariantes, recados e o informativo da TV precisam de alguém cuidando.</p></div></div>
       <div class="item r" style="--d:5"><img class="emo" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cityscape/3D/cityscape_3d.png" alt=""><div><h3>BH e São Paulo</h3><p class="txt">Quem está em cada cidade precisa trabalhar do mesmo jeito.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- o que o time já pede -->
+<section class="slide">
+  <div class="inner">
+    <p class="eyebrow r">Também nas avaliações</p>
+    <h2 class="r" style="--d:1">O que o time já pede</h2>
+    <div class="quotes">
+      <div class="q r" style="--d:2"><span class="mk">“</span><p>Vejo bastante potencial para que a empresa fortaleça ainda mais a área de processos.</p><div class="src"><b>A proposta</b> · Processos, cultura e sistemas</div></div>
+      <div class="q r" style="--d:3"><span class="mk">“</span><p>Sinto falta de uma tabela organizada e atualizada com valores de referência dos fornecedores.</p><div class="src"><b>Frente 5</b> · Processos do dia a dia</div></div>
+      <div class="q r" style="--d:4"><span class="mk">“</span><p>Uma planilha padrão para estimativas iniciais de custo ajudaria o atendimento a avaliar a viabilidade das demandas.</p><div class="src"><b>Frente 5</b> · Processos do dia a dia</div></div>
+      <div class="q r" style="--d:5"><span class="mk">“</span><p>Bora fazer um grupo de estudos, porque preciso de mais ajuda nisso e você tá voando!</p><div class="src"><b>Frente 1</b> · Cultura e capacitação</div></div>
     </div>
   </div>
 </section>
